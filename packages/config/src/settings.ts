@@ -113,7 +113,7 @@ export const SETTINGS: readonly SettingDescriptor[] = [
     'Most plants',
     'food',
     5,
-    200,
+    400,
     1,
     'The cap on plants alive at once.'
   ),

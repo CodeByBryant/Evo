@@ -32,16 +32,16 @@ The engine is headless. The browser app is a viewer and controller on top of it:
 
 **[codebybryant.github.io/Evo](https://codebybryant.github.io/Evo/)** runs the simulation in your browser. Nothing is installed or uploaded.
 
-| What                | How                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------ |
-| Start, pause, step  | Buttons, or `Space` and `.`                                                          |
-| Speed               | `1×` is real time (10 ticks a second); `Max` runs as fast as the frame budget allows |
-| Look around         | Drag to pan, mouse wheel or pinch to zoom, `0` to fit the world                      |
-| Inspect an organism | Click it: energy, health, genome, what its brain senses and chooses, lineage, region |
-| Follow it           | `F`, or `Z` to focus once                                                            |
-| Share a world       | The address keeps the seed, preset and any settings you changed; send the link       |
-| Change a setting    | The Settings section of the left rail: edit, then Apply (restarts the same seed)     |
-| Presets             | Balanced, Lush, Harsh, Rapid evolution, and Classic (no regions, seasons or hazards) |
+| What                | How                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Start, pause, step  | Buttons, or `Space` and `.`                                                                                                                 |
+| Speed               | `1×` is real time (10 ticks a second); `Max` runs as fast as the frame budget allows                                                        |
+| Look around         | Drag to pan, mouse wheel or pinch to zoom, `0` to fit the world                                                                             |
+| Inspect an organism | Click it: energy, health, genome, what its brain senses and chooses, lineage, region                                                        |
+| Follow it           | `F`, or `Z` to focus once                                                                                                                   |
+| Share a world       | The address keeps the seed, preset and any settings you changed; send the link                                                              |
+| Change a setting    | The Settings section of the left rail: edit, then Apply (restarts the same seed)                                                            |
+| Presets             | Balanced, Lush, Harsh, Rapid evolution, Vast (a 1,400 x 1,400 world with four times the food), and Classic (no regions, seasons or hazards) |
 
 Worlds can end. If every organism dies, the app says so and offers a new world or a replay of the same seed.
 
