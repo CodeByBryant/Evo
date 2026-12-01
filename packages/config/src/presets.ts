@@ -47,6 +47,26 @@ export const PRESETS: readonly WorldPreset[] = [
     }
   },
   {
+    name: 'vast',
+    label: 'Vast',
+    description:
+      'A 1,400 x 1,400 world with four times the food, started from the same 20 founders: far more creatures, species and body plans, at about five times the cost per tick.',
+    // ADR 0033: size alone starves a world (the founders cannot find each other or food), food
+    // scaled with the area carries it. Hazards, regions and noise scale with the area by themselves
+    // (`fieldScaling`); the food does not, so it is scaled here: spawn rate, item cap, starting
+    // food, plant count and seed cap, all times four. `maxPopulation` (1000) does not bind.
+    overrides: {
+      environment: { width: 1400, height: 1400 },
+      resources: {
+        spawnRate: 1.2,
+        maxCount: 1920,
+        initialCount: 980,
+        plants: { maxPlants: 240 },
+        seeds: { maxCount: 240 }
+      }
+    }
+  },
+  {
     name: 'harsh',
     label: 'Harsh',
     description: 'Scarcer food and twice the storms. Survival is hard and extinction is real.',

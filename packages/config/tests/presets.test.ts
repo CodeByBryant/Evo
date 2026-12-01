@@ -76,6 +76,27 @@ describe('presets', () => {
     }
   })
 
+  it('vast is a bigger world with its food scaled by the area, the same founders, and the same patches and plants (ADR 0033)', () => {
+    const base = resolveWorldConfig({})
+    const vast = resolveWorldConfig(presetByName('vast')?.overrides)
+    const areaRatio =
+      (vast.environment.width * vast.environment.height) /
+      (base.environment.width * base.environment.height)
+    expect(areaRatio).toBe(4)
+    // Food moves with the area, so a creature meets as much as before; the founders do not move.
+    expect(vast.resources.spawnRate).toBeCloseTo(base.resources.spawnRate * areaRatio, 10)
+    expect(vast.resources.maxCount).toBe(base.resources.maxCount * areaRatio)
+    expect(vast.resources.initialCount).toBe(base.resources.initialCount * areaRatio)
+    expect(vast.resources.plants.maxPlants).toBe(base.resources.plants.maxPlants * areaRatio)
+    expect(vast.resources.seeds.maxCount).toBe(base.resources.seeds.maxCount * areaRatio)
+    expect(vast.organisms.initialCount).toBe(base.organisms.initialCount)
+    expect(vast.resources.plants.enabled).toBe(true)
+    expect(vast.resources.distribution.mode).toBe('noise')
+    expect(vast.anatomy.startingBody.mode).toBe('archetypes')
+    // The population cap never binds: four times the creatures of the default stay well under it.
+    expect(vast.maxPopulation).toBeGreaterThanOrEqual(1000)
+  })
+
   it('lush has more plants and more energy than balanced, harsh fewer, and harsh has more storms', () => {
     const balanced = resolveWorldConfig(presetByName('balanced')?.overrides)
     const lush = resolveWorldConfig(presetByName('lush')?.overrides)
