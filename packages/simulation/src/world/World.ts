@@ -431,7 +431,8 @@ export class World {
       this.organisms,
       this.events,
       this.ecology,
-      this.regenBuffer
+      this.regenBuffer,
+      this.organismIndex
     )
     this.reproductionSystem = new ReproductionSystem(
       this.config,
@@ -979,6 +980,14 @@ export class World {
   /** Seeds dropped, germinated and rotted so far and on the field now (ADR 0032): a probe's view, not part of the state or the hash. */
   get seedStats(): { dropped: number; germinated: number; rotted: number; alive: number } {
     return this.environmentSystem.seedStats
+  }
+
+  /**
+   * Energy creatures have made from light in this run so far (ADR 0035): a diagnostic for probes, 0 with
+   * photosynthesis off. It is not part of the state, so it starts from 0 again after a restore.
+   */
+  get lightEnergyMade(): number {
+    return this.metabolismSystem.lightMade
   }
 
   /** Whether the population has ever reached zero. Never becomes `false` again once `true`. */

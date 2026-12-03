@@ -791,6 +791,7 @@ function mergeAnatomy(base: object, override: unknown): unknown {
       : mergeSection(defaults['parts'] as object, parts),
     effects: mergeSection(defaults['effects'] as object, override['effects']),
     scavenger: mergeSection(defaults['scavenger'] as object, override['scavenger']),
+    photosynthesis: mergeSection(defaults['photosynthesis'] as object, override['photosynthesis']),
     mouthForms: isObject(override['mouthForms'])
       ? mergeNamed(defaults['mouthForms'] as Record<string, object>, override['mouthForms'])
       : mergeSection(defaults['mouthForms'] as object, override['mouthForms'])

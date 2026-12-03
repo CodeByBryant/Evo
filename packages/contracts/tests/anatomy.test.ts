@@ -17,12 +17,13 @@ import {
   SLOT_FIELDS,
   VISUAL_FIELDS,
   slotGeneIndex,
-  visualGeneIndex
+  visualGeneIndex,
+  partTypeCountOf
 } from '../src/index'
 import type { PartStatSpec } from '../src/index'
 
 describe('anatomy contracts', () => {
-  it('fixes the vocabulary: sixteen part types (the original ten first), twelve slots', () => {
+  it('fixes the vocabulary: seventeen part types (the original ten first, the chloroplast last), twelve slots', () => {
     expect(PART_TYPES).toEqual([
       'flagellum',
       'cilia',
@@ -39,7 +40,8 @@ describe('anatomy contracts', () => {
       'lipid',
       'pheromone',
       'skeleton',
-      'join'
+      'join',
+      'chloroplast'
     ])
     expect(BODY_SLOT_COUNT).toBe(12)
     expect(SLOT_FIELDS).toHaveLength(14)
@@ -139,5 +141,25 @@ describe('anatomy contracts', () => {
     expect(statMultiplier(0.5)).toBe(1)
     expect(statMultiplier(0)).toBe(0.5)
     expect(statMultiplier(1)).toBe(1.5)
+  })
+})
+
+describe('the chloroplast gate', () => {
+  const on = {
+    photosynthesis: {
+      enabled: true,
+      rate: 0.4,
+      lightContrast: 3,
+      shadeRadius: 20,
+      shadeStrength: 0.5
+    }
+  }
+  const off = { photosynthesis: { ...on.photosynthesis, enabled: false } }
+
+  it('reaches every part type with photosynthesis on and stops at the join with it off', () => {
+    expect(partTypeCountOf(on)).toBe(PART_TYPES.length)
+    expect(partTypeCountOf(off)).toBe(PART_TYPES.length - 1)
+    expect(PART_TYPES[partTypeCountOf(off)]).toBe('chloroplast')
+    expect(PART_TYPES[partTypeCountOf(off) - 1]).toBe('join')
   })
 })

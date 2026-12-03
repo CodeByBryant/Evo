@@ -224,10 +224,35 @@ const SCAVENGER: StartingBody = {
   pool: false
 }
 
+/**
+ * The phototroph (ADR 0035): the grazer's body with **two chloroplasts** on the rim between its tails and
+ * its side cilia. It still bites and digests like the grazer, so light is income on top of food, not
+ * instead of it. It starts a world only as a founder group (`pool: false`) and only with
+ * `anatomy.photosynthesis.enabled` (a world that names it with the switch off is rejected).
+ */
+const PHOTOTROPH: StartingBody = {
+  name: 'phototroph',
+  description:
+    'The grazer with two broad green leaves on its flanks: it makes some of its own energy from light and eats too. Starts as a small group among the founders.',
+  parts: [
+    ...GRAZER.parts.map((p) => ({ ...p, stats: [...p.stats] })),
+    part('chloroplast', 0.6, 2.1, 1, 0, 0),
+    part('chloroplast', 0.6, 4.1832, 1, 0, 0)
+  ],
+  look: { pattern: 1, accentHue: 0.33 },
+  outline: {
+    count: GRAZER.outline.count,
+    radii: [...GRAZER.outline.radii],
+    angles: [...GRAZER.outline.angles]
+  },
+  pool: false
+}
+
 export const DEFAULT_STARTERS: StartingBody[] = [
   ...POOL_STARTERS,
   HUNTER,
   OMNIVORE_SPROUT,
   OMNIVORE_MANDIBLE,
-  SCAVENGER
+  SCAVENGER,
+  PHOTOTROPH
 ]

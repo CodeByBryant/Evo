@@ -136,6 +136,11 @@ function scalesOf(part: AnatomyPart): { mass: number; upkeep: number } {
     case 'join':
       massScale = 0.5 + 0.5 * mult(part, 'length')
       break
+    case 'chloroplast':
+      // A broader leaf weighs more and a richer pigment costs more to keep.
+      massScale = 0.5 + 0.5 * mult(part, 'area')
+      upkeepScale = mult(part, 'pigment')
+      break
   }
   return { mass: massScale, upkeep: upkeepScale }
 }
@@ -200,6 +205,7 @@ export function capabilitiesOf(
   let absorption = 1
   let mouthPower = 0
   let signal = 0
+  let photosynthesis = 0
   const dietSum = new Array<number>(Math.max(1, kindCount)).fill(0)
   // With `limbEfficiency` below 1 a part hung on a non-carrier delivers less (ADR 0030).
   const limbScale =
@@ -307,6 +313,10 @@ export function capabilitiesOf(
       case 'mender':
         regeneration += p * mult(part, 'rate')
         break
+      case 'chloroplast':
+        // Light to energy (ADR 0035): the world's light and the neighbours' shade scale it at the metabolism.
+        photosynthesis += p * mult(part, 'area') * mult(part, 'pigment')
+        break
     }
   }
 
@@ -340,7 +350,8 @@ export function capabilitiesOf(
     dietEfficiency: dietSum.map((sum) => (mouthPower > 0 ? sum / mouthPower : 1)),
     hasMouth: mouthPower > 0,
     mateSignal: Math.min(effects.pheromoneCap, 1 + signal),
-    vision: visionOf(seen, senseRange, config)
+    vision: visionOf(seen, senseRange, config),
+    photosynthesis: config.photosynthesis.enabled ? photosynthesis : 0
   }
 }
 
@@ -433,6 +444,8 @@ export function capabilityFactors(
     dietEfficiency: capabilities.dietEfficiency,
     hasMouth: capabilities.hasMouth,
     mateSignal: relative(capabilities.mateSignal, founder.mateSignal),
+    // Absolute: the founder makes no energy from light (ADR 0035).
+    photosynthesis: capabilities.photosynthesis,
     vision: {
       omni: capabilities.vision.omni,
       floor: relative(capabilities.vision.floor, founder.senseRange),

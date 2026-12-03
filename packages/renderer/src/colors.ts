@@ -51,7 +51,8 @@ export const PART_COLORS: Readonly<Record<PartType, string>> = {
   lipid: '#f2e08a',
   pheromone: '#f5c542',
   skeleton: '#d7dde6',
-  join: '#9aa6b5'
+  join: '#9aa6b5',
+  chloroplast: '#6fcf6a'
 }
 
 export function speciesColor(id: SpeciesId | null): string {
