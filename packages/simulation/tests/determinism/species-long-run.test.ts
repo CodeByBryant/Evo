@@ -35,11 +35,14 @@ describe('species long run', () => {
     // With every part type reachable (ADR 0016) and the threshold at 0.12 they end with 9, 17, 15
     // and 18 living species at populations of 45, 60, 59 and 70, so the bound is 36, the highest
     // doubled. The claim is unchanged: living species stay well below the living population.
-    expect(reference.species.active().length).toBeLessThanOrEqual(36)
+    // With twice the food (ADR 0034) seeds 11 to 14 end with 25, 34, 37 and 58 living species at populations
+    // of 108, 77, 134 and 182 (seed 11 is this one), so the bound is 90, half as much again as the highest;
+    // the count follows the population, and each is still under half of it.
+    expect(reference.species.active().length).toBeLessThanOrEqual(90)
     // Time budget: this runs 100,000 ticks (the reference and the chunked world) and timed out at the
     // 180 s default on a Windows CI runner (PR #137, Windows shard 3) while main's own run passed; the
     // budget is the one long-run-validity already uses. What the test asserts is unchanged.
-  }, 420_000)
+  }, 1_050_000)
 
   it('turning species off leaves the 50,000-tick state hash unchanged', () => {
     // The reference run of seed 11 has species on (the default); only the switched-off world is new.
@@ -49,5 +52,7 @@ describe('species long run', () => {
     expect(on.stateHash()).toBe(off.stateHash())
     expect(on.species.size).toBeGreaterThan(0)
     expect(off.species.size).toBe(0)
-  })
+    // Two 50,000-tick worlds (the reference is built once, here or above): over the 180 s default once the
+    // default world had twice the food (ADR 0034).
+  }, 450_000)
 })

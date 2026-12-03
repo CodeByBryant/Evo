@@ -45,7 +45,9 @@ describe('100,000-tick runs', () => {
     hundredThousand = world
     expect(world.clock.tick).toBe(100_000)
     expect(world.validate()).toEqual({ ok: true, errors: [] })
-  }, 420_000)
+    // With twice the food (ADR 0034) the world holds twice the creatures: the 100,000 ticks took over 420 s
+    // with two shards sharing four cores, so the budget is 2.5 times what it was. Nothing asserted changed.
+  }, 1_050_000)
 
   it('keeps every genome valid and every trait mean near baseline over 100,000 ticks', () => {
     // validateEveryTicks runs World.validate(), which checks each living genome against the gene

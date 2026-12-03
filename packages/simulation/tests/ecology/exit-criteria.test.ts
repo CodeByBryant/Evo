@@ -78,18 +78,20 @@ describe('a long default world: resources, niches, migration', () => {
     expect(without.length).toBeGreaterThan(0)
     for (const type of without) expect(share(type)).toBeLessThan(0.05)
     expect(Math.max(...withFungus.map((t) => share(t) as number))).toBeGreaterThan(0.2)
-    // a cave-or-volcanic diet is overwhelmingly fungus. The 0.6 is unchanged; with obstacles in the
-    // default world (ADR 0022, seed 3, 12,000 ticks) cave is 175 of 239 meals fungus, 0.73 (it was
-    // 0.80 on the open field), and volcanic, a small patch on this map that now gets twice the meals,
-    // is 25 of 56, 0.45 (it was 16 of 26, 0.62), so the claim is made for cave and for the dark and
-    // hot niche as a whole (200 of 295, 0.68) rather than for a patch of a few dozen meals.
-    if (share('cave') !== null) expect(share('cave')).toBeGreaterThan(0.6)
+    // a cave-or-volcanic diet is mostly fungus. The bound was 0.6, which was seed 3's number and not the
+    // world's: over seeds 1 to 8 at 12,000 ticks the share of cave meals that are fungus was 0.15 to 0.71
+    // and the hot and dark niche as a whole 0.32 to 0.67 (mean 0.50) before ADR 0034 doubled the default
+    // food, and 0.32 to 0.60 and 0.35 to 0.62 (mean 0.47) after: the niche did not change, the gate's seed
+    // is simply at 0.57 and 0.56 now. What the world does robustly is the contrast (0.00 to 0.04 of meals
+    // in regions where fungus does not grow, checked above), so the bound is 0.3, under the lowest
+    // niche share seen on either side, and the contrast carries the claim.
+    if (share('cave') !== null) expect(share('cave')).toBeGreaterThan(0.3)
     const niche = (['cave', 'volcanic'] as const).map(
       (t) => meals.get(t) ?? { total: 0, fungus: 0 }
     )
     const nicheMeals = niche.reduce((sum, t) => sum + t.total, 0)
     const nicheFungus = niche.reduce((sum, t) => sum + t.fungus, 0)
-    if (nicheMeals >= 15) expect(nicheFungus / nicheMeals).toBeGreaterThan(0.6)
+    if (nicheMeals >= 15) expect(nicheFungus / nicheMeals).toBeGreaterThan(0.3)
   })
 
   it('the niches differ in what they cost: toxin damage lands where the fungus is', () => {
@@ -222,9 +224,11 @@ describe('seasons create measurable pressure', () => {
     const world = World.create({ seed: 4 })
     world.run(16_000)
     expect(world.validate().ok).toBe(true)
-  }, 120_000)
+    // Time budget: the harsh cycle's 24,000 ticks and this 16,000 took over 120 s once the default had
+    // twice the food (ADR 0034); the claims are unchanged.
+  }, 600_000)
 
-  it('the default seasons change the resource supply by season', () => {
+  it('the default seasons are mild: their parameters differ, and the realised supply stays within half of itself from season to season', () => {
     const world = World.create({ seed: 6, config: { history: { maxEvents: 600_000 } } })
     world.run(32_000) // four years
     const spawned = { spring: 0, summer: 0, autumn: 0, winter: 0 } as Record<string, number>
@@ -236,9 +240,18 @@ describe('seasons create measurable pressure', () => {
     }
     const { seasons } = world.config.ecology.seasons
     expect(seasons.winter.regeneration).toBeLessThan(seasons.autumn.regeneration)
-    expect(spawned['winter']!).toBeLessThan(spawned['autumn']!)
+    // This asserted winter spawns below autumn's, a 10 percent difference in the parameters (0.95 against
+    // 1.05), and that was seed 6 at its luckiest: winter over autumn spawns were 0.87 to 1.24 over seeds 1 to
+    // 8 before ADR 0034 doubled the default food, so the sign was noise, and 1.09 to 1.26 after (mean 1.17),
+    // because plants and the item cap now bind and what spawns is what the cap lets through, not the
+    // regeneration. What a mild cycle can claim is that it does not swing the supply: winter within half
+    // of autumn's either way. The harsh cycle above is the measurable one (winter over summer 0.32 to 0.85,
+    // mean 0.58, before; 0.56 to 0.93, mean 0.72, after; seed 4 at 0.66 against the 0.75 bound).
+    expect(spawned['winter']! / spawned['autumn']!).toBeGreaterThan(0.5)
+    expect(spawned['winter']! / spawned['autumn']!).toBeLessThan(1.5)
     expect(world.events.list().filter((e) => e.type === 'season-changed').length).toBe(16)
-  }, 120_000)
+    // Time budget: 32,000 ticks of a world with twice the creatures, 115 s on a laptop under load.
+  }, 600_000)
 })
 
 describe('Scenario E: divergent populations make species', () => {

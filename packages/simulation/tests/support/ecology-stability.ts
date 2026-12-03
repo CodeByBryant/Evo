@@ -31,6 +31,13 @@ import { World } from '../../src/index'
  * herbivores that were eating it (5 percent of all intake): over these 12 seeds (5-8 and 33-40, same
  * sampling) means are 37.7-77.2, minimum 10 (seed 6; the next lowest is 17), maximum 118, and no world
  * went extinct. The floor moved from 15 to 8; means and the ceiling hold.
+ *
+ * Twice the food (ADR 0034): over all 16 seeds (1-8 and 33-40, same sampling) means are 110.2-140.8,
+ * minimum 53, maximum 358 (seed 2's one boom; the next highest is 242), and no world went extinct. The
+ * population follows the food (61 creatures became 119 at 100,000 ticks in ADR 0033's sweep), so every
+ * bound moved with it: mean 50-200 (it was 25-90), floor 30 (it was 8; the lowest seen is 53, so the
+ * floor is a guard against a collapse, not a measurement of the old thin worlds) and ceiling 500
+ * (it was 140; a half of `maxPopulation`, 1.4 times the highest seen).
  */
 export function describeStability(seeds: readonly number[]): void {
   describe('the default ecology keeps held-out worlds alive', () => {
@@ -45,10 +52,10 @@ export function describeStability(seeds: readonly number[]): void {
         }
         const mean = samples.reduce((a, b) => a + b, 0) / samples.length
         expect(world.isExtinct).toBe(false)
-        expect(mean).toBeGreaterThan(25)
-        expect(mean).toBeLessThan(90)
-        expect(Math.min(...samples)).toBeGreaterThanOrEqual(8)
-        expect(Math.max(...samples)).toBeLessThanOrEqual(140)
+        expect(mean).toBeGreaterThan(50)
+        expect(mean).toBeLessThan(200)
+        expect(Math.min(...samples)).toBeGreaterThanOrEqual(30)
+        expect(Math.max(...samples)).toBeLessThanOrEqual(500)
         expect(world.validate()).toEqual({ ok: true, errors: [] })
         // the ecology was actually in play
         const { metrics, hazards } = world.snapshot()
@@ -56,7 +63,9 @@ export function describeStability(seeds: readonly number[]): void {
         expect(world.regionTypeAt(10, 10)).not.toBeNull()
         expect(hazards.length).toBeGreaterThan(0)
       },
-      300_000
+      // 50,000 ticks of a world with twice the creatures (ADR 0034): 175 to 263 s alone and over 300 s with two
+      // shards sharing four cores, so the budget is over three times the slowest; the bounds above are the claim.
+      900_000
     )
   })
 }

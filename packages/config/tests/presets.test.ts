@@ -83,18 +83,29 @@ describe('presets', () => {
       (vast.environment.width * vast.environment.height) /
       (base.environment.width * base.environment.height)
     expect(areaRatio).toBe(4)
-    // Food moves with the area, so a creature meets as much as before; the founders do not move.
-    expect(vast.resources.spawnRate).toBeCloseTo(base.resources.spawnRate * areaRatio, 10)
-    expect(vast.resources.maxCount).toBe(base.resources.maxCount * areaRatio)
-    expect(vast.resources.initialCount).toBe(base.resources.initialCount * areaRatio)
-    expect(vast.resources.plants.maxPlants).toBe(base.resources.plants.maxPlants * areaRatio)
-    expect(vast.resources.seeds.maxCount).toBe(base.resources.seeds.maxCount * areaRatio)
+    // Four times the area at twice the default's food (ADR 0034 doubled the default after ADR 0033 built
+    // this world, so its food is the old default's times four, the new default's times two).
+    const foodRatio = 2
+    expect(vast.resources.spawnRate).toBeCloseTo(base.resources.spawnRate * foodRatio, 10)
+    expect(vast.resources.maxCount).toBe(base.resources.maxCount * foodRatio)
+    expect(vast.resources.initialCount).toBe(base.resources.initialCount * foodRatio)
+    expect(vast.resources.plants.maxPlants).toBe(base.resources.plants.maxPlants * foodRatio)
+    expect(vast.resources.seeds.maxCount).toBe(base.resources.seeds.maxCount * foodRatio)
     expect(vast.organisms.initialCount).toBe(base.organisms.initialCount)
     expect(vast.resources.plants.enabled).toBe(true)
     expect(vast.resources.distribution.mode).toBe('noise')
     expect(vast.anatomy.startingBody.mode).toBe('archetypes')
     // The population cap never binds: four times the creatures of the default stay well under it.
     expect(vast.maxPopulation).toBeGreaterThanOrEqual(1000)
+  })
+
+  it('lush has more food than the default and harsh less, whatever the default is', () => {
+    const base = resolveWorldConfig({})
+    const lush = resolveWorldConfig(presetByName('lush')?.overrides)
+    const harsh = resolveWorldConfig(presetByName('harsh')?.overrides)
+    expect(lush.resources.spawnRate / base.resources.spawnRate).toBeCloseTo(4 / 3, 1)
+    expect(harsh.resources.spawnRate / base.resources.spawnRate).toBeLessThan(0.8)
+    expect(harsh.resources.spawnRate / base.resources.spawnRate).toBeGreaterThan(0.6)
   })
 
   it('lush has more plants and more energy than balanced, harsh fewer, and harsh has more storms', () => {

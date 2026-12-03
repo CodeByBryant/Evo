@@ -241,7 +241,9 @@ describe('SimulationHost: the interface is not updated per tick', () => {
   })
 
   it('keeps the population history bounded over a long run', () => {
-    const { env, host: h } = host({ speed: 'max' })
+    // Half the default's food, so the 40,000 ticks cost what they did before ADR 0034 doubled it: this is about
+    // how the history is thinned, not the food.
+    const { env, host: h } = host({ speed: 'max', settings: { 'resources.spawnRate': 0.3 } })
     env.runUntil(() => h.getViewState().tick >= 40_000, 16, 1_000_000)
     const history = h.getViewState().history
     expect(history.length).toBeLessThan(600)
@@ -499,7 +501,7 @@ describe('SimulationHost: the settings editor (Step 6)', () => {
     expect(settings.ignored).toBe(0)
     for (const field of settings.fields) expect(field.value).toBe(field.preset)
     const spawn = settings.fields.find((f) => f.path === 'resources.spawnRate')!
-    expect(spawn.value).toBe(0.3)
+    expect(spawn.value).toBe(0.6)
     expect(settings.groups.length).toBeGreaterThan(3)
   })
 
@@ -525,18 +527,18 @@ describe('SimulationHost: the settings editor (Step 6)', () => {
     h.applySettings({ 'resources.spawnRate': 0.5 })
     h.pause()
     h.step(150)
-    // lush: maxCount 640 and plants 80 with photosynthesis 2, its own spawn rate replaced by the change
-    const lush = { resources: { maxCount: 640, plants: { maxPlants: 80, photosynthesis: 2 } } }
+    // lush: maxCount 1280 and plants 160 with photosynthesis 2, its own spawn rate replaced by the change
+    const lush = { resources: { maxCount: 1280, plants: { maxPlants: 160, photosynthesis: 2 } } }
     expect(h.stateHash()).toBe(reference(150, { resources: { ...lush.resources, spawnRate: 0.5 } }))
-    // the preset's own value is the baseline: lush's 0.4 is not a change, putting the default 0.3 is
+    // the preset's own value is the baseline: lush's 0.8 is not a change, putting the default 0.6 is
     const field = h.getViewState().settings.fields.find((f) => f.path === 'resources.spawnRate')!
-    expect(field.preset).toBe(0.4)
+    expect(field.preset).toBe(0.8)
     expect(field.value).toBe(0.5)
   })
 
   it('counts a value put back to the preset as no change (negative)', () => {
     const { host: h } = host()
-    h.applySettings({ 'resources.spawnRate': 0.3, 'ageing.enabled': true })
+    h.applySettings({ 'resources.spawnRate': 0.6, 'ageing.enabled': true })
     expect(h.getViewState().settings.changed).toBe(0)
     h.pause()
     h.step(100)

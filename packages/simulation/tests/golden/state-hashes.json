@@ -39,6 +39,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -110,6 +113,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -213,6 +219,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -308,6 +317,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -362,6 +374,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -499,6 +514,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -553,6 +571,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -657,6 +678,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -755,6 +779,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -851,6 +878,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -905,6 +935,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "learning": {
@@ -1040,6 +1073,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -1136,6 +1172,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -1232,6 +1271,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -1332,6 +1374,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -1395,6 +1440,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1466,6 +1514,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1550,6 +1601,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "reproduction": {
@@ -1623,6 +1677,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1704,6 +1761,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1776,6 +1836,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1851,6 +1914,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1919,6 +1985,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -1987,6 +2056,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -2058,6 +2130,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -2135,6 +2210,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -2205,6 +2283,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -2275,6 +2356,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -2345,6 +2429,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "ecology": {
@@ -2409,6 +2496,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "environment": {
@@ -2482,6 +2572,9 @@
             "photosynthesis": 1.5,
             "lifespan": 600,
             "maxPlants": 40
+          },
+          "seeds": {
+            "maxCount": 60
           }
         },
         "environment": {
@@ -2552,7 +2645,8 @@
             "mode": "uniform"
           },
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
           }
         },
         "environment": {
@@ -2626,7 +2720,8 @@
           "initialCount": 100,
           "maxCount": 200,
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
           }
         },
         "environment": {
@@ -2689,7 +2784,8 @@
           "initialCount": 100,
           "maxCount": 200,
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
           }
         },
         "anatomy": {
@@ -2779,7 +2875,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -2828,7 +2931,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -2880,7 +2990,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -2938,7 +3055,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -2968,8 +3092,10 @@
             "photosynthesis": 2
           },
           "seeds": {
-            "enabled": false
-          }
+            "enabled": false,
+            "maxCount": 60
+          },
+          "initialCount": 245
         },
         "ecology": {
           "obstacles": {
@@ -3037,7 +3163,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3081,7 +3214,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3128,7 +3268,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3181,7 +3328,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3211,8 +3365,10 @@
             "photosynthesis": 2
           },
           "seeds": {
-            "enabled": false
-          }
+            "enabled": false,
+            "maxCount": 60
+          },
+          "initialCount": 245
         },
         "reproduction": {
           "minEnergy": 75,
@@ -3269,7 +3425,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3307,7 +3470,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3348,7 +3518,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3395,7 +3572,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3414,8 +3598,10 @@
             "photosynthesis": 2
           },
           "seeds": {
-            "enabled": false
-          }
+            "enabled": false,
+            "maxCount": 60
+          },
+          "initialCount": 245
         },
         "reproduction": {
           "minEnergy": 75,
@@ -3482,7 +3668,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3500,7 +3693,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3521,7 +3721,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3547,7 +3754,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -3560,7 +3774,14 @@
       "config": {
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -4429,7 +4650,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -5298,7 +5526,14 @@
         },
         "resources": {
           "seeds": {
-            "enabled": false
+            "enabled": false,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
@@ -5308,7 +5543,19 @@
     {
       "name": "seeds-default-6k",
       "seed": 12345,
-      "config": {},
+      "config": {
+        "resources": {
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
+          },
+          "seeds": {
+            "maxCount": 60
+          }
+        }
+      },
       "steps": 6000,
       "expectedHash": "8d00b46963d07ebd6b39b742e6cfaaaf"
     },
@@ -5318,6 +5565,17 @@
       "config": {
         "learning": {
           "controller": "reflex"
+        },
+        "resources": {
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
+          },
+          "seeds": {
+            "maxCount": 60
+          }
         }
       },
       "steps": 6000,
@@ -5333,12 +5591,40 @@
             "germinateShare": 0.5,
             "dormancy": 20,
             "interval": 10,
-            "lifespan": 120
+            "lifespan": 120,
+            "maxCount": 60
+          },
+          "spawnRate": 0.3,
+          "maxCount": 480,
+          "initialCount": 245,
+          "plants": {
+            "maxPlants": 60
           }
         }
       },
       "steps": 4000,
       "expectedHash": "65a268b8949937dbac01df113c8f4c3c"
+    },
+    {
+      "name": "food2-default-1k",
+      "seed": 12345,
+      "config": {},
+      "steps": 1000,
+      "expectedHash": "c59fd5804e9e5af4b2279c03cf9188f2"
+    },
+    {
+      "name": "food2-default-6k",
+      "seed": 7,
+      "config": {},
+      "steps": 6000,
+      "expectedHash": "ae4e2f027f388fdf10bed88721a82402"
+    },
+    {
+      "name": "food2-default-20k",
+      "seed": 3,
+      "config": {},
+      "steps": 20000,
+      "expectedHash": "b271657e5b5738b17e673361cd1d80c6"
     }
   ]
 }

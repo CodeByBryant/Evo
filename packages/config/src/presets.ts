@@ -39,10 +39,11 @@ export const PRESETS: readonly WorldPreset[] = [
     label: 'Lush',
     description: 'Plentiful food. Populations grow large and species have room to diverge.',
     overrides: {
+      // A third more than the default's food, as it was before the default doubled (ADR 0034).
       resources: {
-        spawnRate: 0.4,
-        maxCount: 640,
-        plants: { maxPlants: 80, photosynthesis: 2 }
+        spawnRate: 0.8,
+        maxCount: 1280,
+        plants: { maxPlants: 160, photosynthesis: 2 }
       }
     }
   },
@@ -50,11 +51,12 @@ export const PRESETS: readonly WorldPreset[] = [
     name: 'vast',
     label: 'Vast',
     description:
-      'A 1,400 x 1,400 world with four times the food, started from the same 20 founders: far more creatures, species and body plans, at about five times the cost per tick.',
+      'A 1,400 x 1,400 world with four times the area and twice the default food per area, started from the same 20 founders: far more creatures, species and body plans, at about five times the cost per tick of the old default.',
     // ADR 0033: size alone starves a world (the founders cannot find each other or food), food
     // scaled with the area carries it. Hazards, regions and noise scale with the area by themselves
     // (`fieldScaling`); the food does not, so it is scaled here: spawn rate, item cap, starting
-    // food, plant count and seed cap, all times four. `maxPopulation` (1000) does not bind.
+    // food, plant count and seed cap, all times four of the default before ADR 0034 doubled it (so twice
+    // the default's now, on four times the area). `maxPopulation` (1000) does not bind.
     overrides: {
       environment: { width: 1400, height: 1400 },
       resources: {
@@ -71,7 +73,8 @@ export const PRESETS: readonly WorldPreset[] = [
     label: 'Harsh',
     description: 'Scarcer food and twice the storms. Survival is hard and extinction is real.',
     overrides: {
-      resources: { spawnRate: 0.22, plants: { maxPlants: 45 } },
+      // About three quarters of the default's food, as it was before the default doubled (ADR 0034).
+      resources: { spawnRate: 0.44, plants: { maxPlants: 90 } },
       ecology: { hazards: { stormRate: 0.004, areaCount: 3 } }
     }
   },

@@ -67,11 +67,13 @@ export const DEFAULT_WORLD_CONFIG: Readonly<WorldConfig> = deepFreeze({
     juvenileMetabolicScale: 0.7
   },
   resources: {
-    // Items, not plants: a plant is a hub and six nodes (about 35 plants at the start).
-    initialCount: 245,
-    maxCount: 480,
+    // Items, not plants: a plant is a hub and six nodes. Twice the food of
+    // ADR 0021 to 0032 on the same field (ADR 0034): 8 worlds x 100,000 ticks gave 119 creatures against 61,
+    // no extinct world and twice the part lists, for about 2.4 times the cost of a tick.
+    initialCount: 490,
+    maxCount: 960,
     // Plants a second (ADR 0021; free food a second when `plants.enabled` is false, as in `classic`).
-    spawnRate: 0.3,
+    spawnRate: 0.6,
     energyValue: 30,
     radius: 3,
     region: null,
@@ -88,7 +90,7 @@ export const DEFAULT_WORLD_CONFIG: Readonly<WorldConfig> = deepFreeze({
       regrowRate: 2,
       photosynthesis: 1.5,
       lifespan: 300,
-      maxPlants: 60
+      maxPlants: 120
     },
     // Seeds (ADR 0032): a full plant drops a hard, dense seed that a mouth eats. On, as plain food: 16 seeds
     // x 30,000 ticks and 8 x 100,000 gave more people (57 and 61 against 52 and 54), a higher floor and more
@@ -102,7 +104,7 @@ export const DEFAULT_WORLD_CONFIG: Readonly<WorldConfig> = deepFreeze({
       interval: 20,
       dispersalMin: 8,
       dispersalMax: 40,
-      maxCount: 60,
+      maxCount: 120,
       germinate: false,
       dormancy: 60,
       germinateShare: 0.3,
