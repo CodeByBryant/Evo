@@ -48,8 +48,10 @@ const manyChunks = (): NonNullable<typeof small> => {
 // 78.4 s: 87 percent of the budget for the first. A run on a runner about 40 percent slower (the
 // ecology-stability files beside it went from 243 s to 342 s and 229 s to 320 s) needed about 219 s and
 // timed out on PR #142, after the same code had passed. What they assert (the same hash) is unchanged;
-// 420 s is 2.7 times the nominal time of the slowest.
-const BUDGET = 420_000
+// 420 s was 2.7 times the nominal time of the slowest. The default world's food is doubled (ADR 0034) and
+// a tick costs about 2.4 times as much: the slowest took 472 s on the PR #155 run and timed out at 420 s,
+// so the budget is 1,200 s (about 2.5 times that), the same 2.7-times margin over the nominal time.
+const BUDGET = 1_200_000
 
 describe('40,000-tick chunking', () => {
   it(

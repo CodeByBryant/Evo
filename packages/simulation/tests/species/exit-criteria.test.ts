@@ -95,8 +95,10 @@ describe('Phase 6A: species exit criteria', () => {
     }
     expect(longLived).toBeGreaterThanOrEqual(1)
     // Two 30,000-tick worlds; with bites (ADR 0017) they hold 2.5 times the creatures and CI runners
-    // are slower than a laptop (69 s against the old 60 s default).
-  }, 240_000)
+    // are slower than a laptop (69 s against the old 60 s default). With twice the food (ADR 0034) each
+    // world took 129 to 149 s with four probes sharing the cores, so the budget is over three times the
+    // two of them.
+  }, 900_000)
 
   it('keeps the number of living species bounded, and below the population', () => {
     for (const seed of [1, 3]) {
@@ -115,12 +117,16 @@ describe('Phase 6A: species exit criteria', () => {
       // peak at 12, 7, 6 and 8 living species, so the limit was 25 (it was 60 against 38 to 55).
       // With every part type reachable (ADR 0016) and the threshold at 0.12 seeds 1, 3, 5 and 6
       // peak at 12, 14, 7 and 11, so the limit is 30.
-      expect(maxActive).toBeLessThanOrEqual(30)
+      // With twice the food (ADR 0034) seeds 1 to 8 peak at 9 to 33 living species (mean 19, against 7 to
+      // 20, mean 13, before) with 173 to 358 creatures at the peak (83 to 128 before), seeds 1 and 3 at 9 and
+      // 14: the count follows the population, so the limit is 50, half as much again as the highest seen.
+      expect(maxActive).toBeLessThanOrEqual(50)
       expect(world.validate()).toEqual({ ok: true, errors: [] })
     }
-    // Two 30,000-tick worlds take about 52 s on an idle laptop and 77 s on a busy one; the default
-    // budget of 60 s timed out in the fresh-clone gate.
-  }, 240_000)
+    // Two 30,000-tick worlds took about 52 s on an idle laptop and 77 s on a busy one; the default
+    // budget of 60 s timed out in the fresh-clone gate. With twice the food (ADR 0034) they take 116 to 129 s
+    // each with four probes sharing the cores, so the budget is over three times the two of them.
+  }, 900_000)
 
   it('more mutation gives more species (distance, not labels, drives speciation)', () => {
     const calm = run(1, 8_000, { genetics: { mutationRateScale: 0.2 } })
@@ -129,7 +135,9 @@ describe('Phase 6A: species exit criteria', () => {
     // without mutation nothing diverges beyond founder noise, so there is a single species
     const frozen = run(1, 8_000, { genetics: { mutationRateScale: 0 } })
     expect(frozen.species.size).toBe(1)
-  })
+    // Three 8,000-tick worlds: 64 s under load once the default had twice the food (ADR 0034), against the
+    // 60 s default budget.
+  }, 240_000)
 
   it('threshold decides how finely species split', () => {
     const lumped = run(1, 8_000, { species: { threshold: 1 } })
