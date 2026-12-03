@@ -31,6 +31,11 @@ The time budgets of five tests grew with the cost (two species gates to 900 s, t
 - **More creatures per world is the point and the cost**: 119 against 61 at 100,000 ticks, about 2.4 times the tick time. The application's budget logic is unchanged; the "5x" speed costs more.
 - The fungus niche did not change (cave and niche shares are the same distribution before and after) and the starved share of deaths did not get worse (68 and 63 percent); part lists and living species roughly doubled.
 
+## What it costs, said straight
+
+- **Every long test and every determinism shard takes about 2.4 times as long**: the 50,000-tick stability worlds went from about 90 s to 175 to 263 s alone, and the species gate file from about 4 minutes to 13. The time budgets of the tests that held up were raised (to 900 s for the 50,000-tick bands, 1,050 s for the 100,000-tick runs); the determinism job is not required to merge but runs longer on both operating systems.
+- **The application was not re-measured in a browser**: no interface code changed, and the host spends a fixed frame budget, so a slower tick lowers the speed a world reaches rather than the frame rate; at about 4.5 ms a tick the 1x speed is comfortable and the highest multipliers reach less than before.
+
 ## What this does not decide
 
 The chloroplast (a second energy source, ADR 0035) is measured against this default. The mate-range lever ADR 0033 planned and did not run is still not needed: births per creature-tick are the same at both foods.
