@@ -240,6 +240,22 @@ export const SETTINGS: readonly SettingDescriptor[] = [
     'evolution',
     'A carrion-only mouth form (ADR 0031; it did not survive when measured).'
   ),
+  toggle(
+    'anatomy.photosynthesis.enabled',
+    'Chloroplast',
+    'evolution',
+    'A part that makes energy from light (ADR 0035): creatures can evolve leaves; a phototroph founder group can start with them.'
+  ),
+  number(
+    'anatomy.photosynthesis.rate',
+    'Light energy',
+    'evolution',
+    0,
+    1,
+    0.05,
+    'Energy a second one unit of chloroplast makes in full, unshaded light.',
+    '/s'
+  ),
 
   number(
     'organisms.basalCost',

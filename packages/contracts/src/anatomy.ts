@@ -2,7 +2,7 @@ import type { GeneKind } from './genome'
 
 /**
  * Anatomy (docs/decisions/0012-anatomy.md, 0016-part-stats-and-attachment.md): a body is up to
- * twelve parts of sixteen types, encoded as a fixed set of genes, turned into an `Anatomy` by
+ * twelve parts of seventeen types, encoded as a fixed set of genes, turned into an `Anatomy` by
  * deterministic development, and from there into capabilities. Every part is anchored to the body
  * outline (or to another part), has its own per-type stats, and a developmental `integrity`. This
  * file is the contract: the vocabulary, the gene layout, the data the engine hands out, and the
@@ -12,7 +12,9 @@ import type { GeneKind } from './genome'
 /**
  * The part types, in the fixed order of the `type` gene (a one-step mutation lands on a related
  * part). The first ten are the original parts; the six after them (eyestalk, gyro, lipid,
- * pheromone, skeleton, join) were appended so every earlier index, and the founder, stay put.
+ * pheromone, skeleton, join) were appended so every earlier index, and the founder, stay put. The
+ * chloroplast (ADR 0035) was appended after them and is gated: while `anatomy.photosynthesis.enabled`
+ * is off the `type` gene never reaches it (`partTypeCountOf`), so no older world moves.
  */
 export const PART_TYPES = [
   'flagellum',
@@ -30,7 +32,8 @@ export const PART_TYPES = [
   'lipid',
   'pheromone',
   'skeleton',
-  'join'
+  'join',
+  'chloroplast'
 ] as const
 export type PartType = (typeof PART_TYPES)[number]
 
@@ -61,7 +64,9 @@ export const PART_DEFINITIONS: readonly PartDefinition[] = [
   { type: 'lipid', requires: ['digestion'], provides: [] },
   { type: 'pheromone', requires: [], provides: [] },
   { type: 'skeleton', requires: [], provides: [] },
-  { type: 'join', requires: [], provides: [] }
+  { type: 'join', requires: [], provides: [] },
+  // Makes energy from light on its own (ADR 0035): it needs no mouth, so a body can live without one.
+  { type: 'chloroplast', requires: [], provides: [] }
 ]
 
 /** Number of part slots on a body. */
@@ -184,7 +189,11 @@ export const PART_STATS: Readonly<Record<PartType, readonly PartStatSpec[]>> = {
     stat('rigidity', 'Rigidity', 0.2, 2, 'x'),
     stat('length', 'Length', 0.2, 1.2, 'radii')
   ],
-  join: [stat('length', 'Length', 0.1, 1, 'radii'), stat('flexibility', 'Flexibility', 0.2, 2, 'x')]
+  join: [
+    stat('length', 'Length', 0.1, 1, 'radii'),
+    stat('flexibility', 'Flexibility', 0.2, 2, 'x')
+  ],
+  chloroplast: [stat('area', 'Leaf area', 0.3, 2, 'x'), stat('pigment', 'Pigment', 0.3, 2, 'x')]
 }
 
 /** The real-unit value of a stat gene. */
@@ -217,7 +226,8 @@ export const SURFACE_PARTS: Readonly<Record<PartType, boolean>> = {
   lipid: false,
   pheromone: true,
   skeleton: false,
-  join: true
+  join: true,
+  chloroplast: true
 }
 
 /**
@@ -262,6 +272,40 @@ export interface ScavengerConfig {
   enabled: boolean
   /** The gene value from which a mouth is a scavenger, in `(0.8, 1]` (the jaw's band starts at 0.8). */
   from: number
+}
+
+/**
+ * The chloroplast (ADR 0035): a part that turns light into energy. Off until measured: with it off the
+ * `type` gene stops short of it, so no body has one and nothing else moves.
+ */
+export interface PhotosynthesisConfig {
+  /** Off: the part never occurs (the `type` gene's range ends at the join), so every older world is unchanged. */
+  enabled: boolean
+  /**
+   * Energy per second one unit of chloroplast power (`strength * size * integrity * m(area) * m(pigment)`)
+   * makes in full light, before shading.
+   */
+  rate: number
+  /**
+   * How strongly a dim place cuts it, `>= 0`: the light a body stands in is
+   * `max(0, 1 + lightContrast * (visibility - 1))`, where `visibility` is the place's own (region times
+   * season, 1 in the open), so 0 is the same everywhere and 3 turns a region of 0.8 into 0.4 of the light.
+   */
+  lightContrast: number
+  /** Creatures this close (world units) to a body with a chloroplast shade it. */
+  shadeRadius: number
+  /** Each shading neighbour divides the income by `1 + shadeStrength`, in total `1 + shadeStrength * neighbours`; `>= 0`. */
+  shadeStrength: number
+}
+
+/**
+ * How many part types the `type` gene can reach: all of them with photosynthesis on, and all but the
+ * chloroplast (the last) with it off, which keeps every draw of an older world as it was.
+ */
+export function partTypeCountOf(anatomy: {
+  readonly photosynthesis: PhotosynthesisConfig
+}): number {
+  return anatomy.photosynthesis.enabled ? PART_TYPES.length : PART_TYPES.length - 1
 }
 
 /** The stat that gives a part a length along its axis, in body radii (children attach along it); parts without one have none. */
@@ -530,6 +574,8 @@ export interface Capabilities {
   readonly mateSignal: number
   /** Where this body sees: one cone per working eye (ADR 0016). */
   readonly vision: Vision
+  /** Light-to-energy power: the sum over working chloroplasts of `power * m(area) * m(pigment)` (0 without one; ADR 0035). */
+  readonly photosynthesis: number
 }
 
 /** Capabilities relative to the founder body plan: 1 means "exactly the founder". */
@@ -561,6 +607,8 @@ export interface CapabilityFactors {
   readonly mateSignal: number
   /** The cones and touch radius, with reach relative to the founder's sense range. */
   readonly vision: Vision
+  /** Light-to-energy power, absolute (the founder has none; ADR 0035). */
+  readonly photosynthesis: number
 }
 
 /**
@@ -753,6 +801,8 @@ export interface AnatomyConfig {
   mouthForms: Record<MouthForm, Record<string, number>>
   /** The scavenger mouth (ADR 0031). */
   scavenger: ScavengerConfig
+  /** The chloroplast (ADR 0035). */
+  photosynthesis: PhotosynthesisConfig
 }
 
 /** Overrides merge field by field; `parts` merges per type, and `founder` and `starters` are replaced whole. */
@@ -772,6 +822,7 @@ export interface AnatomyConfigOverrides {
   outlineDrag?: number
   mouthForms?: { [F in MouthForm]?: Record<string, number> }
   scavenger?: Partial<ScavengerConfig>
+  photosynthesis?: Partial<PhotosynthesisConfig>
 }
 
 /** What `World.anatomyOf` hands out: the developed body, its raw capabilities, and them relative to the founder. */

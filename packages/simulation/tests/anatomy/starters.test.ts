@@ -17,7 +17,14 @@ const specs = buildBodySpecs(anatomy)
 const reference = founderCapabilitiesOf(config)
 const kindNames = config.ecology.resourceKinds.kinds.map((k) => k.name)
 /** The grazer and the starters that are the grazer with another mouth (ADR 0023, 0028, 0031). */
-const GRAZER_KIN = ['grazer', 'hunter', 'omnivore-sprout', 'omnivore-mandible', 'scavenger']
+const GRAZER_KIN = [
+  'grazer',
+  'hunter',
+  'omnivore-sprout',
+  'omnivore-mandible',
+  'scavenger',
+  'phototroph'
+]
 /** The starters whose mouth takes no plant: the jaw's, and the scavenger's (which reads as a jaw while its switch is off). */
 const NO_PLANTS = ['hunter', 'scavenger']
 const vectorOf = (s: (typeof anatomy.starters)[number]): number[] =>
@@ -116,7 +123,11 @@ describe('the default starting bodies', () => {
         const world = World.create({
           seed: 3,
           config: {
-            anatomy: { startingBody: { mode: 'archetypes', archetype: starter.name, ...groups } },
+            anatomy: {
+              startingBody: { mode: 'archetypes', archetype: starter.name, ...groups },
+              // the phototroph is a world's start only with photosynthesis on (ADR 0035)
+              ...(starter.name === 'phototroph' ? { photosynthesis: { enabled: true } } : {})
+            },
             ...(NO_PLANTS.includes(starter.name) ? { predation: { enabled: false } } : {})
           }
         })

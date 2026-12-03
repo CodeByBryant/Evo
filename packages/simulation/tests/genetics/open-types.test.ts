@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resolveWorldConfig } from '@evo/config'
-import { BODY_SLOT_COUNT, PART_TYPES, slotGeneIndex } from '@evo/contracts'
+import { BODY_SLOT_COUNT, PART_TYPES, partTypeCountOf, slotGeneIndex } from '@evo/contracts'
 import type { WorldConfigOverrides } from '@evo/contracts'
 import { buildBodySpecs, founderBodyVector } from '../../src/genetics/BodyGenes'
 import { mutateVector } from '../../src/genetics/Mutation'
@@ -184,20 +184,31 @@ describe('the body gene table', () => {
 
   it('a slot the founder leaves empty can wake as any part type, not only a flagellum', () => {
     const config = resolveWorldConfig()
-    const specs = buildBodySpecs(config.anatomy)
     const base = founderBodyVector(config.anatomy)
     const free = Array.from({ length: BODY_SLOT_COUNT }, (_, slot) => slot).find(
       (slot) => base[slotGeneIndex(slot, 'present')] !== 1
     ) as number
-    const woken = new Set<number>()
-    // mutation pressure turned up so the slot wakes often; the types it wakes as are what matters
-    for (let seed = 0; seed < 4000 && woken.size < PART_TYPES.length; seed++) {
-      const out = mutateVector(base, specs, geneticsStream(seed), { rate: 20, strength: 1 })
-      if (out[slotGeneIndex(free, 'present')] === 1) {
-        woken.add(out[slotGeneIndex(free, 'type')] as number)
+    const wakeTypes = (anatomy: typeof config.anatomy, tries: number): Set<number> => {
+      const woken = new Set<number>()
+      const all = buildBodySpecs(anatomy)
+      // mutation pressure turned up so the slot wakes often; the types it wakes as are what matters
+      for (let seed = 0; seed < tries && woken.size < partTypeCountOf(anatomy); seed++) {
+        const out = mutateVector(base, all, geneticsStream(seed), { rate: 20, strength: 1 })
+        if (out[slotGeneIndex(free, 'present')] === 1) {
+          woken.add(out[slotGeneIndex(free, 'type')] as number)
+        }
       }
+      return woken
     }
-    expect(woken.size).toBe(PART_TYPES.length)
+    // every type but the chloroplast, which only exists with photosynthesis on (ADR 0035)
+    const woken = wakeTypes(config.anatomy, 4000)
+    expect(woken.size).toBe(PART_TYPES.length - 1)
+    expect(woken.has(PART_TYPES.indexOf('chloroplast'))).toBe(false)
+    // with it on the chloroplast can wake too, and every type is reached
+    const on = resolveWorldConfig({ anatomy: { photosynthesis: { enabled: true } } }).anatomy
+    const wokenOn = wakeTypes(on, 6000)
+    expect(wokenOn.size).toBe(PART_TYPES.length)
+    expect(wokenOn.has(PART_TYPES.indexOf('chloroplast'))).toBe(true)
 
     // the negative: with openTypes off the same slot only ever wakes as its latent type or a neighbour
     const closed = buildBodySpecs(

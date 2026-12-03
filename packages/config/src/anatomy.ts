@@ -55,7 +55,8 @@ export const DEFAULT_ANATOMY: AnatomyConfig = {
     lipid: { mass: 0.35, upkeep: 0.002, strength: 1 },
     pheromone: { mass: 0.08, upkeep: 0.008, strength: 1 },
     skeleton: { mass: 0.3, upkeep: 0.002, strength: 1 },
-    join: { mass: 0.05, upkeep: 0.001, strength: 1 }
+    join: { mass: 0.05, upkeep: 0.001, strength: 1 },
+    chloroplast: { mass: 0.12, upkeep: 0.004, strength: 1 }
   },
   // Provisional; tuned by measurement with the rest of the ecology (docs/decisions/0016).
   effects: {
@@ -200,7 +201,15 @@ export const DEFAULT_ANATOMY: AnatomyConfig = {
     scavenger: { grass: 0, fruit: 0, fungus: 0, nectar: 0 }
   },
   // Off until measured: with it off a mouth gene in the scavenger's band is a jaw, as before (ADR 0031).
-  scavenger: { enabled: false, from: 0.95 }
+  scavenger: { enabled: false, from: 0.95 },
+  // Off until measured (ADR 0035): with it off the `type` gene never reaches the chloroplast.
+  photosynthesis: {
+    enabled: false,
+    rate: 0.4,
+    lightContrast: 3,
+    shadeRadius: 20,
+    shadeStrength: 0.5
+  }
 }
 
 const ANATOMY_KEYS = [
@@ -218,7 +227,8 @@ const ANATOMY_KEYS = [
   'startingBody',
   'outlineDrag',
   'mouthForms',
-  'scavenger'
+  'scavenger',
+  'photosynthesis'
 ]
 const MUTATION_KEYS = [
   'presenceRate',
@@ -398,6 +408,44 @@ export function checkAnatomy(root: PlainObject, errors: string[]): void {
     if (typeof from !== 'number' || !Number.isFinite(from) || !(from > 0.8 && from <= 1)) {
       errors.push('anatomy.scavenger.from must be above 0.8 (the jaw starts there) and at most 1')
     }
+  }
+  const photosynthesis = checkSection(
+    anatomy,
+    'photosynthesis',
+    ['enabled', 'rate', 'lightContrast', 'shadeRadius', 'shadeStrength'],
+    errors,
+    'anatomy.photosynthesis'
+  )
+  if (photosynthesis) {
+    checkBoolean(photosynthesis, 'enabled', 'anatomy.photosynthesis.enabled', errors)
+    checkNumber(
+      photosynthesis,
+      'rate',
+      'anatomy.photosynthesis.rate',
+      { nonnegative: true },
+      errors
+    )
+    checkNumber(
+      photosynthesis,
+      'lightContrast',
+      'anatomy.photosynthesis.lightContrast',
+      { nonnegative: true },
+      errors
+    )
+    checkNumber(
+      photosynthesis,
+      'shadeRadius',
+      'anatomy.photosynthesis.shadeRadius',
+      { nonnegative: true },
+      errors
+    )
+    checkNumber(
+      photosynthesis,
+      'shadeStrength',
+      'anatomy.photosynthesis.shadeStrength',
+      { nonnegative: true },
+      errors
+    )
   }
   const forms = checkSection(anatomy, 'mouthForms', [...MOUTH_FORMS], errors, 'anatomy.mouthForms')
   if (forms) {
@@ -622,6 +670,38 @@ function checkStarters(anatomy: PlainObject, errors: string[], budget: number | 
     errors.push('anatomy.starters has no starter in the pool (every one has pool: false)')
   }
   checkGroups(choice['groups'], names, errors)
+  checkChloroplastGate(anatomy, choice, errors)
+}
+
+function hasChloroplast(parts: unknown): boolean {
+  return Array.isArray(parts) && parts.some((p) => isObject(p) && p['type'] === 'chloroplast')
+}
+
+/**
+ * A body with a chloroplast (ADR 0035) can only start a world when photosynthesis is on: the `type` gene
+ * stops short of it otherwise, so such a founder would carry a gene its own table rejects. A starter
+ * that is only listed (the `phototroph`) is fine; one a world would actually use is not.
+ */
+function checkChloroplastGate(anatomy: PlainObject, choice: PlainObject, errors: string[]): void {
+  const sw = anatomy['photosynthesis']
+  if (isObject(sw) && sw['enabled'] === true) return
+  if (hasChloroplast(anatomy['founder'])) {
+    errors.push('anatomy.founder has a chloroplast but anatomy.photosynthesis.enabled is off')
+  }
+  const starters = anatomy['starters']
+  if (!Array.isArray(starters)) return
+  const used: unknown[] = []
+  if (typeof choice['archetype'] === 'string') used.push(choice['archetype'])
+  if (Array.isArray(choice['groups'])) {
+    for (const group of choice['groups']) if (isObject(group)) used.push(group['archetype'])
+  }
+  for (const entry of starters) {
+    if (isObject(entry) && used.includes(entry['name']) && hasChloroplast(entry['parts'])) {
+      errors.push(
+        `anatomy.starters "${String(entry['name'])}" has a chloroplast but anatomy.photosynthesis.enabled is off`
+      )
+    }
+  }
 }
 
 /** The founder groups (ADR 0023): known starters, each share in (0, 0.5], and at most half of all founders. */

@@ -121,7 +121,7 @@ describe('anatomy config', () => {
       ]
     })
     expect(errors).toContain(
-      'anatomy.founder[0].type must be one of: flagellum, cilia, eye, sniffer, mouth, intestine, stomach, armor, membrane, mender, eyestalk, gyro, lipid, pheromone, skeleton, join'
+      'anatomy.founder[0].type must be one of: flagellum, cilia, eye, sniffer, mouth, intestine, stomach, armor, membrane, mender, eyestalk, gyro, lipid, pheromone, skeleton, join, chloroplast'
     )
     expect(errors).toContain('anatomy.founder[0].size must be from 0.1 to 1')
     expect(errors).toContain(
@@ -317,14 +317,16 @@ describe('starting bodies (ADR 0020)', () => {
       'hunter',
       'omnivore-sprout',
       'omnivore-mandible',
-      'scavenger'
+      'scavenger',
+      'phototroph'
     ])
     // Only the hunter, the omnivores and the scavenger are kept out of the base draw (ADR 0023, 0028, 0031).
     expect(anatomy.starters.filter((s) => s.pool === false).map((s) => s.name)).toEqual([
       'hunter',
       'omnivore-sprout',
       'omnivore-mandible',
-      'scavenger'
+      'scavenger',
+      'phototroph'
     ])
     expect(validateWorldConfig(DEFAULT_WORLD_CONFIG)).toEqual({ ok: true, errors: [] })
   })

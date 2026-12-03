@@ -361,8 +361,9 @@ describe('SimulationHost: worlds', () => {
     env.runUntil(() => h.getViewState().tick >= 8000)
     expect(kinds.has('birth')).toBe(true)
     expect(kinds.has('death')).toBe(true)
-    // Bites double the population (ADR 0017), so 8,000 ticks take about three times as long.
-  }, 30_000)
+    // Bites double the population (ADR 0017) and the default has twice the food (ADR 0034), so
+    // 8,000 ticks take about 30 seconds on a fast machine: the budget is a ceiling, not a target.
+  }, 120_000)
 })
 
 describe('SimulationHost: selection and the inspector', () => {

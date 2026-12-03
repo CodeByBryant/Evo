@@ -69,6 +69,26 @@ export const PRESETS: readonly WorldPreset[] = [
     }
   },
   {
+    name: 'leafy',
+    label: 'Leafy',
+    description:
+      'Creatures can grow chloroplasts and make energy from light, and three in ten of the founders start with two leaves: more creatures, species and body plans than the default.',
+    // ADR 0035: the chloroplast is built and measured and ships off; this turns it on, with the
+    // `phototroph` founder group beside the default's hunters (a group list replaces the default's,
+    // so the hunters are named again).
+    overrides: {
+      anatomy: {
+        photosynthesis: { enabled: true },
+        startingBody: {
+          groups: [
+            { archetype: 'hunter', share: 0.1 },
+            { archetype: 'phototroph', share: 0.3 }
+          ]
+        }
+      }
+    }
+  },
+  {
     name: 'harsh',
     label: 'Harsh',
     description: 'Scarcer food and twice the storms. Survival is hard and extinction is real.',
