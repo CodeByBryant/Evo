@@ -108,6 +108,26 @@ describe('presets', () => {
     expect(harsh.resources.spawnRate / base.resources.spawnRate).toBeGreaterThan(0.6)
   })
 
+  it('leafy turns the chloroplast on and starts a phototroph group beside the hunters, and nothing else (ADR 0035)', () => {
+    const base = resolveWorldConfig({})
+    const leafy = resolveWorldConfig(presetByName('leafy')?.overrides)
+    expect(leafy.anatomy.photosynthesis).toEqual({ ...base.anatomy.photosynthesis, enabled: true })
+    expect(leafy.anatomy.startingBody.groups).toEqual([
+      { archetype: 'hunter', share: 0.1 },
+      { archetype: 'phototroph', share: 0.3 }
+    ])
+    // the world is the default's: same field, food and founders
+    expect(leafy.environment).toEqual(base.environment)
+    expect(leafy.resources.spawnRate).toBe(base.resources.spawnRate)
+    expect(leafy.organisms.initialCount).toBe(base.organisms.initialCount)
+    // negative: no other preset, and not the default, switches it on
+    expect(base.anatomy.photosynthesis.enabled).toBe(false)
+    for (const preset of PRESETS) {
+      if (preset.name === 'leafy') continue
+      expect(resolveWorldConfig(preset.overrides).anatomy.photosynthesis.enabled).toBe(false)
+    }
+  })
+
   it('lush has more plants and more energy than balanced, harsh fewer, and harsh has more storms', () => {
     const balanced = resolveWorldConfig(presetByName('balanced')?.overrides)
     const lush = resolveWorldConfig(presetByName('lush')?.overrides)
