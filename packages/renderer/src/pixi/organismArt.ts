@@ -325,6 +325,7 @@ function drawFront(
     'intestine',
     'stomach',
     'lipid',
+    'chloroplast',
     'gyro',
     'mender',
     'cilia',
@@ -436,6 +437,27 @@ function drawFront(
             color: 0xffffff,
             alpha: 0.4 * alpha
           })
+          break
+        }
+        case 'chloroplast': {
+          // a green leaf: a disc with a lighter vein along its axis, breathing slowly
+          const radius =
+            Math.max(part.radius * 1.3, r * 0.16) * (0.95 + 0.1 * pulse(t, offset, 0.4))
+          g.circle(part.x, part.y, radius).fill({ color: LEAF, alpha: 0.7 * alpha })
+          g.moveTo(
+            part.x - Math.cos(part.orientation) * radius * 0.7,
+            part.y - Math.sin(part.orientation) * radius * 0.7
+          )
+            .lineTo(
+              part.x + Math.cos(part.orientation) * radius * 0.7,
+              part.y + Math.sin(part.orientation) * radius * 0.7
+            )
+            .stroke({
+              width: Math.max(0.3, r * 0.03),
+              color: 0xd8ffd0,
+              alpha: 0.7 * alpha,
+              cap: 'round'
+            })
           break
         }
         case 'gyro': {

@@ -8,6 +8,7 @@ import {
   SLOT_FIELDS,
   VISUAL_FIELDS,
   outlineAngleIndex,
+  partTypeCountOf,
   outlineRadiusIndex,
   slotGeneIndex,
   visualGeneIndex
@@ -209,7 +210,11 @@ export function buildBodySpecs(anatomy: AnatomyConfig): GeneSpec[] {
       path: definition.path,
       kind: definition.kind,
       min: definition.min,
-      max: definition.max,
+      // The chloroplast is the last part type and only reachable with photosynthesis on (ADR 0035).
+      max:
+        field === 'type' && group.startsWith('slot')
+          ? partTypeCountOf(anatomy) - 1
+          : definition.max,
       mutationRate,
       mutationStd: mutation.continuousStd,
       baseline: baseline[index] as number,

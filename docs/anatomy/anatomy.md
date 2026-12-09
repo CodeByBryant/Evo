@@ -19,49 +19,51 @@ Two things follow from the outline, both measured against the founder outline an
 
 The renderer draws the outline as a smooth closed curve through the points, with eyes at the front and a pattern in the accent color. The "Evolving bodies" preset turns `anatomy.enabled` on so outlines evolve.
 
-## The sixteen parts
+## The seventeen parts
 
-The first ten are the original parts; the last six (eyestalk, gyro, lipid, pheromone, skeleton, join) were appended to the `type` gene so earlier indices and the founder stay put.
+The first ten are the original parts; the next six (eyestalk, gyro, lipid, pheromone, skeleton, join) were appended to the `type` gene so earlier indices and the founder stay put, and the chloroplast (ADR 0035) after them, gated: while `anatomy.photosynthesis.enabled` is off the gene never reaches it.
 
 A body has 12 slots; each is empty or holds one part. The types are in the order of the `type` gene. Besides `size`, every part carries up to six per-type **stats** (ADR 0016):
 
-| Type        | Stats (in gene order)                                                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `flagellum` | length, thickness, force, efficiency                                                                                                                                            |
-| `cilia`     | length, density, rate                                                                                                                                                           |
-| `eye`       | range, resolution, field of view (a cone about the eye's axis; narrower reaches further, see Directional vision)                                                                |
-| `sniffer`   | range, sensitivity, selectivity (which food kind)                                                                                                                               |
-| `mouth`     | reach, gape, form (sprout, proboscis, mandible, radula, jaw; the jaw is meat only; with `anatomy.scavenger` on, a sixth, the scavenger, eats carrion only, ADR 0031), bite rate |
-| `intestine` | length, absorption, filter                                                                                                                                                      |
-| `stomach`   | capacity, throughput                                                                                                                                                            |
-| `armor`     | thickness, coverage, hardness                                                                                                                                                   |
-| `membrane`  | insulation, thickness                                                                                                                                                           |
-| `mender`    | rate, efficiency                                                                                                                                                                |
-| `eyestalk`  | length, stiffness                                                                                                                                                               |
-| `gyro`      | stability                                                                                                                                                                       |
-| `lipid`     | reserve                                                                                                                                                                         |
-| `pheromone` | potency                                                                                                                                                                         |
-| `skeleton`  | rigidity, length                                                                                                                                                                |
-| `join`      | length, flexibility                                                                                                                                                             |
+| Type          | Stats (in gene order)                                                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flagellum`   | length, thickness, force, efficiency                                                                                                                                            |
+| `cilia`       | length, density, rate                                                                                                                                                           |
+| `eye`         | range, resolution, field of view (a cone about the eye's axis; narrower reaches further, see Directional vision)                                                                |
+| `sniffer`     | range, sensitivity, selectivity (which food kind)                                                                                                                               |
+| `mouth`       | reach, gape, form (sprout, proboscis, mandible, radula, jaw; the jaw is meat only; with `anatomy.scavenger` on, a sixth, the scavenger, eats carrion only, ADR 0031), bite rate |
+| `intestine`   | length, absorption, filter                                                                                                                                                      |
+| `stomach`     | capacity, throughput                                                                                                                                                            |
+| `armor`       | thickness, coverage, hardness                                                                                                                                                   |
+| `membrane`    | insulation, thickness                                                                                                                                                           |
+| `mender`      | rate, efficiency                                                                                                                                                                |
+| `eyestalk`    | length, stiffness                                                                                                                                                               |
+| `gyro`        | stability                                                                                                                                                                       |
+| `lipid`       | reserve                                                                                                                                                                         |
+| `pheromone`   | potency                                                                                                                                                                         |
+| `skeleton`    | rigidity, length                                                                                                                                                                |
+| `join`        | length, flexibility                                                                                                                                                             |
+| `chloroplast` | leaf area, pigment                                                                                                                                                              |
 
-| Type        | Feeds                      | Needs       | Provides    | Default mass / upkeep / strength |
-| ----------- | -------------------------- | ----------- | ----------- | -------------------------------- |
-| `flagellum` | thrust (strong)            | -           | -           | 0.30 / 0.010 / 1.0               |
-| `cilia`     | thrust (weak)              | -           | -           | 0.10 / 0.004 / 0.35              |
-| `eye`       | sense range                | -           | -           | 0.10 / 0.010 / 1.0               |
-| `sniffer`   | food detection             | -           | -           | 0.08 / 0.008 / 1.0               |
-| `mouth`     | eating reach               | -           | `intake`    | 0.15 / 0.006 / 1.0               |
-| `intestine` | digestion, toxin tolerance | `intake`    | -           | 0.20 / 0.008 / 1.0               |
-| `stomach`   | energy capacity            | `intake`    | `digestion` | 0.25 / 0.006 / 1.0               |
-| `armor`     | damage resistance          | -           | -           | 0.40 / 0.002 / 1.0               |
-| `membrane`  | temperature tolerance      | -           | -           | 0.10 / 0.005 / 1.0               |
-| `mender`    | health regeneration        | `digestion` | -           | 0.15 / 0.012 / 1.0               |
-| `eyestalk`  | range of a carried eye     | -           | -           | 0.10 / 0.004 / 1.0               |
-| `gyro`      | turning without thrust     | -           | -           | 0.15 / 0.010 / 1.0               |
-| `lipid`     | energy capacity (heavy)    | `digestion` | -           | 0.35 / 0.002 / 1.0               |
-| `pheromone` | mating signal reach        | -           | -           | 0.08 / 0.008 / 1.0               |
-| `skeleton`  | structural budget          | -           | -           | 0.30 / 0.002 / 1.0               |
-| `join`      | a connector for chains     | -           | -           | 0.05 / 0.001 / 1.0               |
+| Type          | Feeds                        | Needs       | Provides    | Default mass / upkeep / strength |
+| ------------- | ---------------------------- | ----------- | ----------- | -------------------------------- |
+| `flagellum`   | thrust (strong)              | -           | -           | 0.30 / 0.010 / 1.0               |
+| `cilia`       | thrust (weak)                | -           | -           | 0.10 / 0.004 / 0.35              |
+| `eye`         | sense range                  | -           | -           | 0.10 / 0.010 / 1.0               |
+| `sniffer`     | food detection               | -           | -           | 0.08 / 0.008 / 1.0               |
+| `mouth`       | eating reach                 | -           | `intake`    | 0.15 / 0.006 / 1.0               |
+| `intestine`   | digestion, toxin tolerance   | `intake`    | -           | 0.20 / 0.008 / 1.0               |
+| `stomach`     | energy capacity              | `intake`    | `digestion` | 0.25 / 0.006 / 1.0               |
+| `armor`       | damage resistance            | -           | -           | 0.40 / 0.002 / 1.0               |
+| `membrane`    | temperature tolerance        | -           | -           | 0.10 / 0.005 / 1.0               |
+| `mender`      | health regeneration          | `digestion` | -           | 0.15 / 0.012 / 1.0               |
+| `eyestalk`    | range of a carried eye       | -           | -           | 0.10 / 0.004 / 1.0               |
+| `gyro`        | turning without thrust       | -           | -           | 0.15 / 0.010 / 1.0               |
+| `lipid`       | energy capacity (heavy)      | `digestion` | -           | 0.35 / 0.002 / 1.0               |
+| `pheromone`   | mating signal reach          | -           | -           | 0.08 / 0.008 / 1.0               |
+| `skeleton`    | structural budget            | -           | -           | 0.30 / 0.002 / 1.0               |
+| `join`        | a connector for chains       | -           | -           | 0.05 / 0.001 / 1.0               |
+| `chloroplast` | energy from light (ADR 0035) | -           | -           | 0.12 / 0.004 / 1.0               |
 
 Mass and upkeep are per unit of part `size`. All numbers are provisional config (`anatomy.parts`), to be set by measurement when bodies start to matter.
 
@@ -153,6 +155,10 @@ An eye sees a cone about its axis (its `orientation` placed on the outline), not
 ## Seeds as food (ADR 0032)
 
 Plants drop seeds, a hard food (three times the bites of grass) every mouth form eats at its own yield: mandible 1, radula 1.3, sprout 0.5, proboscis 0.2, jaw and scavenger 0. A wide gape pays. Measured, worlds with seeds carry more mouth forms (3.4 against 2.4 alive at 100,000 ticks); see [ADR 0032](../decisions/0032-seeds.md).
+
+## The chloroplast (ADR 0035, off)
+
+The seventeenth part, the chloroplast, makes energy from light: `rate x power x light x shade` a second, where light is the place's visibility (region times season) through `lightContrast` and shade is `1 / (1 + shadeStrength x neighbours within shadeRadius)`. It adds to a body's energy but never past its capacity, needs no mouth (a body with leaves and no mouth is valid), and costs mass and upkeep like any part. It is switched off (`anatomy.photosynthesis.enabled`): the `type` gene stops at the join, nothing reads it, and every older world is byte-identical. Measured (8 worlds x 100,000 ticks on the default world) it arises in every world and is never fatal, takes over (above 40 percent of bodies) in three of eight at the first rate tried and does nothing at lower ones, and with 30 percent of the founders starting with leaves (the `Leafy` preset) gives 30 percent more creatures and 1.6 times the living species. The bar (3 to 40 percent of bodies in 6 of 8 worlds) was not met, so it ships off; see [ADR 0035](../decisions/0035-chloroplast.md).
 
 ## The scavenger mouth (ADR 0031, off)
 

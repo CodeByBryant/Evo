@@ -134,7 +134,9 @@ describe('the founder body', () => {
       absorption: 1,
       dietEfficiency: [1, 1, 1, 1],
       hasMouth: true,
-      mateSignal: 1
+      mateSignal: 1,
+      // absolute, and the founder has no chloroplast (ADR 0035)
+      photosynthesis: 0
     })
   })
 
